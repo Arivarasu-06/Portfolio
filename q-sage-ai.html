@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q-SAGE AI — Project Details</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=DM+Sans:wght@200;300;400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#060810;
+  --white:#eeeef2;
+  --accent:#00e5ff;
+  --mid:rgba(238,238,242,.42);
+  --dim:rgba(238,238,242,.1);
+}
+
+body{
+  background:var(--bg);color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ── GRAIN ── */
+body::after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");}
+
+header {
+  padding: 40px 48px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-link {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: 1px solid var(--dim);
+  border-radius: 40px;
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.back-link:hover {
+  background: rgba(0, 229, 255, 0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero {
+  position: relative;
+  z-index: 10;
+  padding: 60px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.project-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  display: block;
+}
+
+.project-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 8vw, 120px);
+  line-height: 0.9;
+  letter-spacing: .02em;
+  margin-bottom: 30px;
+  text-shadow: 0 0 40px rgba(0, 229, 255, 0.2);
+}
+
+.project-tags {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+}
+
+.stag {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  padding: 6px 16px;
+  border-radius: 40px;
+  color: rgba(238, 238, 242, 0.8);
+  background: rgba(0, 229, 255, 0.05);
+}
+
+.project-image-container {
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  margin-bottom: 80px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 229, 255, 0.1);
+}
+
+.project-image-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.project-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 80px;
+  padding-bottom: 120px;
+}
+
+.main-content h3 {
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--dim);
+  margin-top: 48px;
+}
+
+.main-content h3:first-child {
+  margin-top: 0;
+}
+
+.main-content h4 {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  margin-top: 24px;
+}
+
+.main-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(238, 238, 242, 0.7);
+  margin-bottom: 24px;
+  font-weight: 300;
+}
+
+.main-content ul {
+  list-style-type: none;
+  margin-bottom: 32px;
+}
+
+.main-content ul li {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(238, 238, 242, 0.7);
+  margin-bottom: 12px;
+  font-weight: 300;
+  position: relative;
+  padding-left: 24px;
+}
+
+.main-content ul li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.sidebar-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 32px;
+  backdrop-filter: blur(10px);
+}
+
+.sidebar-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.sidebar-value {
+  font-size: 15px;
+  color: var(--white);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.sidebar-value:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.glow-bg {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.05) 0%, transparent 60%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+</style>
+</head>
+<body>
+
+<div class="glow-bg"></div>
+
+<header>
+  <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+</header>
+
+<section class="hero">
+  <span class="project-label">01 / Educational Tech</span>
+  <h1 class="project-title">Q-SAGE AI</h1>
+  
+  <div class="project-tags">
+    <span class="stag">AI / ML</span>
+    <span class="stag">React.js</span>
+    <span class="stag">Node.js</span>
+    <span class="stag">PostgreSQL</span>
+    <span class="stag">NLP</span>
+  </div>
+
+  <div class="project-image-container">
+    <img src="q-sage-2.png" alt="Q-SAGE AI Interface" class="project-image">
+  </div>
+
+  <div class="content-grid">
+    <div class="main-content">
+      <h3>📌 Project Overview</h3>
+      <p><strong>Q-SAGE AI</strong> is an advanced AI-powered academic platform designed to automate and modernize the process of question paper generation, academic assessment management, and educational workflow automation. The system enables faculty members to generate high-quality question papers using Artificial Intelligence while helping students access materials, assignments, and generated assessments through an interactive digital platform.</p>
+      <p>The project combines Artificial Intelligence, NLP-based question generation, academic analytics, secure authentication, role-based dashboards, automated PDF generation, and cloud database integration to create a smart educational ecosystem for modern institutions.</p>
+
+      <h3>🎯 Main Objective</h3>
+      <ul>
+        <li>Reduce manual effort in question paper creation</li>
+        <li>Generate intelligent and syllabus-based questions</li>
+        <li>Improve academic productivity</li>
+        <li>Automate educational workflows</li>
+        <li>Ensure Bloom’s Taxonomy-based assessment generation</li>
+        <li>Provide role-based management for Admins, Faculty, and Students</li>
+      </ul>
+
+      <h3>🧠 Core Idea</h3>
+      <p>Traditional question paper preparation is time-consuming, repetitive, difficult to balance by difficulty level, and hard to align with CO/BTL mapping. Q-SAGE AI solves this problem using AI-driven automation. The platform intelligently generates unit-wise questions, difficulty-balanced assessments, CO/BTL mapped questions, and structured academic question papers while maintaining educational standards.</p>
+
+      <h3>🚀 Major Features</h3>
+      
+      <h4>🤖 AI-Based Question Generation</h4>
+      <p>The core functionality of the project is intelligent AI-driven question generation. The system can generate academic questions automatically, create different difficulty levels, produce meaningful and syllabus-relevant questions, and generate descriptive and analytical questions. The AI understands subject context, academic terminology, learning objectives, and cognitive complexity.</p>
+
+      <h4>📘 Bloom’s Taxonomy (BTL) Integration</h4>
+      <p>The project includes BTL (Bloom’s Taxonomy Levels) classification. Questions are categorized into BTL1 (Remember), BTL2 (Understand), BTL3 (Apply), BTL4 (Analyze), BTL5 (Evaluate), and BTL6 (Create). This helps faculty generate balanced assessments.</p>
+
+      <h4>🎓 Course Outcome (CO) Mapping</h4>
+      <p>The system supports CO-based question organization, academic outcome tracking, and intelligent curriculum alignment. This improves accreditation readiness, outcome-based education, and academic quality analysis.</p>
+
+      <h4>👨‍🏫 Role-Based Dashboards</h4>
+      <p><strong>Faculty Dashboard:</strong> Upload subject materials, generate AI-based questions, edit generated questions, save question banks, export papers as PDFs, manage assessments, and review content.</p>
+      <p><strong>Student Dashboard:</strong> View generated question papers, download study materials, access assignments, and track academic activities.</p>
+      <p><strong>Admin Dashboard:</strong> Manage users, control faculty/student access, monitor academic data, maintain database records, and handle permissions/security.</p>
+
+      <h4>📄 Automated PDF Generation & 🔐 Security</h4>
+      <p>The system automatically converts generated question papers into professional PDF format with structured formatting, institution-ready layouts, and printable academic papers. The platform includes secure login, role-based authentication, password encryption, and access control.</p>
+
+      <h3>🔄 System Workflow</h3>
+      <ul>
+        <li><strong>Step 1:</strong> Faculty uploads syllabus/materials.</li>
+        <li><strong>Step 2:</strong> AI processes academic content.</li>
+        <li><strong>Step 3:</strong> Gemini AI generates intelligent questions.</li>
+        <li><strong>Step 4:</strong> Questions are categorized using CO Mapping, BTL Levels, and Difficulty analysis.</li>
+        <li><strong>Step 5:</strong> Faculty reviews/edits questions.</li>
+        <li><strong>Step 6:</strong> System generates professional question paper PDF.</li>
+        <li><strong>Step 7:</strong> Students access generated resources through dashboard.</li>
+      </ul>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-box">
+        <span class="sidebar-label">Technologies</span>
+        <div class="sidebar-value">React.js, TypeScript, Vite, Tailwind CSS, Node.js, Express.js</div>
+        
+        <span class="sidebar-label">AI / Models</span>
+        <div class="sidebar-value">Google LLC Gemini AI API (NLP, Context-Aware)</div>
+
+        <span class="sidebar-label">Database</span>
+        <div class="sidebar-value">Neon PostgreSQL (Serverless DB)</div>
+        
+        <span class="sidebar-label">Libraries</span>
+        <div class="sidebar-value">html2pdf.js, jsPDF, PDFKit, bcryptjs, JWT, multer</div>
+        
+        <span class="sidebar-label">UI Design</span>
+        <div class="sidebar-value">Modern Cyberpunk, Glassmorphism, Motion/Framer Animations</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

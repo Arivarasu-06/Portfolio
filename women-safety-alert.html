@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women Safety Alert Assistant — Project Details</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=DM+Sans:wght@200;300;400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#060810;
+  --white:#eeeef2;
+  --accent:#00a8ff;
+  --mid:rgba(238,238,242,.42);
+  --dim:rgba(238,238,242,.1);
+}
+
+body{
+  background:var(--bg);color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ── GRAIN ── */
+body::after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");}
+
+header {
+  padding: 40px 48px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-link {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: 1px solid var(--dim);
+  border-radius: 40px;
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.back-link:hover {
+  background: rgba(0, 168, 255, 0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero {
+  position: relative;
+  z-index: 10;
+  padding: 60px 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.project-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  display: block;
+}
+
+.project-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(50px, 7vw, 110px);
+  line-height: 0.9;
+  letter-spacing: .02em;
+  margin-bottom: 30px;
+  text-shadow: 0 0 40px rgba(0, 168, 255, 0.2);
+}
+
+.project-tags {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 60px;
+  flex-wrap: wrap;
+}
+
+.stag {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border: 1px solid rgba(0, 168, 255, 0.3);
+  padding: 6px 16px;
+  border-radius: 40px;
+  color: rgba(238, 238, 242, 0.8);
+  background: rgba(0, 168, 255, 0.05);
+}
+
+.project-image-container {
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  margin-bottom: 80px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 168, 255, 0.1);
+}
+
+.project-image-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.project-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 80px;
+  padding-bottom: 120px;
+}
+
+.main-content h3 {
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--dim);
+  margin-top: 48px;
+}
+
+.main-content h3:first-child {
+  margin-top: 0;
+}
+
+.main-content h4 {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  margin-top: 24px;
+}
+
+.main-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(238, 238, 242, 0.7);
+  margin-bottom: 24px;
+  font-weight: 300;
+}
+
+.main-content ul {
+  list-style-type: none;
+  margin-bottom: 32px;
+}
+
+.main-content ul li {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(238, 238, 242, 0.7);
+  margin-bottom: 12px;
+  font-weight: 300;
+  position: relative;
+  padding-left: 24px;
+}
+
+.main-content ul li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.sidebar-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 32px;
+  backdrop-filter: blur(10px);
+}
+
+.sidebar-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.sidebar-value {
+  font-size: 15px;
+  color: var(--white);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+.sidebar-value:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.glow-bg {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, rgba(0, 168, 255, 0.05) 0%, transparent 60%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+</style>
+</head>
+<body>
+
+<div class="glow-bg"></div>
+
+<header>
+  <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+</header>
+
+<section class="hero">
+  <span class="project-label">02 / Application Security</span>
+  <h1 class="project-title">Women Safety<br>Alert Assistant</h1>
+  
+  <div class="project-tags">
+    <span class="stag">AI / ML</span>
+    <span class="stag">React.js</span>
+    <span class="stag">Node.js</span>
+    <span class="stag">MongoDB</span>
+    <span class="stag">Cloudinary</span>
+  </div>
+
+  <div class="project-image-container">
+    <img src="project-2.jpg" alt="Women Safety Alert Assistant" class="project-image">
+  </div>
+
+  <div class="content-grid">
+    <div class="main-content">
+      <h3>📌 Project Overview</h3>
+      <p><strong>Women Safety Alert Assistant</strong> is an AI-powered emergency response and personal safety application developed to provide immediate assistance during dangerous or emergency situations. The system enables users to instantly alert trusted emergency contacts by sharing their live location, AI-generated emergency messages, and recorded evidence such as video or audio.</p>
+      <p>The application combines modern web technologies, cloud services, real-time communication, and Artificial Intelligence to create a smart safety ecosystem focused on rapid response and situational awareness. This project is designed with a user-friendly and mobile-responsive interface so users can trigger alerts quickly during critical situations with minimal interaction.</p>
+
+      <h3>🎯 Main Objective</h3>
+      <ul>
+        <li>Enhance women's personal safety using AI and automation</li>
+        <li>Reduce emergency response time</li>
+        <li>Provide real-time emergency communication</li>
+        <li>Share accurate location details instantly</li>
+        <li>Generate intelligent emergency descriptions using AI</li>
+        <li>Store emergency evidence securely in the cloud</li>
+      </ul>
+
+      <h3>🚀 Key Features</h3>
+      
+      <h4>🚨 One-Click Emergency Alert System</h4>
+      <p>Users can instantly trigger emergency alerts to predefined emergency contacts with a single click. The alert includes the emergency message, live GPS location, Google Maps tracking link, and uploaded emergency video/audio evidence.</p>
+
+      <h4>🤖 AI-Based Emergency Message Generation</h4>
+      <p>The application integrates Google Gemini AI to intelligently generate emergency descriptions based on the user's situation. Instead of typing long messages during panic situations, the AI automatically creates clear emergency explanations, situation summaries, and priority-based alert content.</p>
+
+      <h4>📍 Real-Time Location Sharing</h4>
+      <p>The system captures the user's live latitude and longitude coordinates using browser geolocation APIs. Emergency contacts receive exact GPS coordinates and a direct Google Maps location link.</p>
+
+      <h4>🎥 Emergency Video Recording</h4>
+      <p>The application can capture short emergency recordings (30 seconds) during alert generation. The recorded media acts as digital evidence, helps emergency contacts understand the situation, and is uploaded securely to cloud storage.</p>
+
+      <h4>☁️ Cloud Storage Integration</h4>
+      <p>Recorded emergency media is uploaded to cloud storage using Cloudinary for secure media access, fast retrieval, and permanent emergency evidence storage.</p>
+
+      <h4>📧 Automated Email Alert System</h4>
+      <p>The backend automatically sends emergency emails using Nodemailer. Each alert email contains the emergency message, live location link, media recording link, and a timestamp.</p>
+
+      <h4>🗂️ Emergency Contact Management & 🎙️ Voice Recognition Support</h4>
+      <p>Users can easily manage their emergency contacts locally. Additionally, the application includes Web Speech API integration for voice-based interaction, allowing users to speak emergency details during panic situations.</p>
+
+      <h3>🧩 System Workflow</h3>
+      <ul>
+        <li><strong>Step 1:</strong> User presses the emergency alert button.</li>
+        <li><strong>Step 2:</strong> The application requests camera, microphone, and location access.</li>
+        <li><strong>Step 3:</strong> The system records a short emergency video/audio.</li>
+        <li><strong>Step 4:</strong> Gemini AI generates an intelligent emergency message.</li>
+        <li><strong>Step 5:</strong> The media file is uploaded to Cloudinary.</li>
+        <li><strong>Step 6:</strong> The backend sends emergency emails to all emergency contacts.</li>
+        <li><strong>Step 7:</strong> Alert details are stored in MongoDB for future reference.</li>
+      </ul>
+
+      <h3>💡 Unique Advantages & Future Scope</h3>
+      <p>The platform provides AI-powered assistance, real-time tracking, secure cloud evidence, and voice-enabled access. Future enhancements could include mobile app deployment, AI-based danger prediction, real-time live streaming, offline SMS mode, and live police station integration.</p>
+
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-box">
+        <span class="sidebar-label">Technologies</span>
+        <div class="sidebar-value">React.js, TypeScript, Vite, Node.js, Express.js</div>
+        
+        <span class="sidebar-label">AI / Models</span>
+        <div class="sidebar-value">Google LLC Gemini AI API (NLP, Smart generation)</div>
+
+        <span class="sidebar-label">Database</span>
+        <div class="sidebar-value">MongoDB</div>
+        
+        <span class="sidebar-label">Cloud & Services</span>
+        <div class="sidebar-value">Cloudinary Ltd., Gmail + Nodemailer</div>
+        
+        <span class="sidebar-label">Security</span>
+        <div class="sidebar-value">Environment variable protection, secure cloud upload, private DB connection</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
